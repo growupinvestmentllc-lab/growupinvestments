@@ -11,7 +11,8 @@ import { Button } from "@/components/ui/button";
 import { CapitalProjectCard } from "@/components/CapitalProjectCard";
 import { ownContributions, type Contribution } from "@/lib/capital-contributions";
 import { InvestorOpportunities } from "@/components/InvestorOpportunities";
-import { IGNACIO_USER_ID } from "@/lib/investor-opportunities";
+import { IGNACIO_USER_ID, investorUpcomingProjects } from "@/lib/investor-opportunities";
+import { UpcomingProjectCard } from "@/components/UpcomingProjectCard";
 import { sortProjects } from "@/lib/project-order";
 
 export const Route = createFileRoute("/dashboard")({
@@ -78,6 +79,7 @@ type Opportunity = {
 function Dashboard() {
   const { formatUSD } = useInvestorMoney();
   const { user, role, loading } = useAuth();
+  const upcomingProjects = investorUpcomingProjects(user?.id);
   const navigate = useNavigate();
   const location = useLocation();
   const [projects, setProjects] = useState<(Project & { progress: number; activeStage: string; myPct: number | null })[]>(
@@ -206,12 +208,12 @@ function Dashboard() {
             </p>
             <h1 className="text-3xl font-bold text-foreground mt-1">Mis Proyectos</h1>
           </div>
-          <span className="text-sm text-muted-foreground">{projects.length + contributions.length} proyecto(s)</span>
+          <span className="text-sm text-muted-foreground">{projects.length + contributions.length + upcomingProjects.length} proyecto(s)</span>
         </div>
 
         <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {contributions.map((c) => <CapitalProjectCard key={c.id} contribution={c} progress={c.progress} />)}
-          {projects.length === 0 && contributions.length === 0 && (
+          {projects.length === 0 && contributions.length === 0 && upcomingProjects.length === 0 && (
             <div className="card-soft p-8 col-span-full text-center text-muted-foreground">
               Aún no tienes proyectos asignados. Contacta al equipo GrowUp.
             </div>
@@ -281,6 +283,7 @@ function Dashboard() {
               </div>
             </div>
           ))}
+          {upcomingProjects.map((p) => <UpcomingProjectCard key={p.id} project={p} />)}
         </div>
 
         {/* Oportunidades */}

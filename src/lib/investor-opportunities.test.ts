@@ -1,6 +1,20 @@
 import { test } from "node:test";
 import { deepStrictEqual, strictEqual, ok } from "node:assert";
-import { groupedInvestorOpportunities, IGNACIO_USER_ID } from "./investor-opportunities";
+import { groupedInvestorOpportunities, investorUpcomingProjects, IGNACIO_USER_ID } from "./investor-opportunities";
+
+test("329 se agrega como casa por empezar solo para Ignacio, sin valores financieros", () => {
+  const rows = investorUpcomingProjects(IGNACIO_USER_ID);
+  strictEqual(rows.length, 1);
+  const row = rows[0];
+  ok(row);
+  strictEqual(row.address, "329 NE 13th St");
+  strictEqual(row.status, "Por empezar");
+  deepStrictEqual(Object.keys(row).sort(), ["address", "id", "image", "location", "model", "status"]);
+});
+test("La casa por empezar no se agrega a otros inversores", () => {
+  deepStrictEqual(investorUpcomingProjects("otro-inversor"), []);
+  deepStrictEqual(investorUpcomingProjects(undefined), []);
+});
 
 test("Ignacio ve las cuatro casas terminadas solicitadas", () => {
   deepStrictEqual(groupedInvestorOpportunities(IGNACIO_USER_ID)[0].items.map((o) => o.title), ["448 Rajah St", "2130 NE 26th St", "2812 NW 27th Ave", "14 Trout Way"]);

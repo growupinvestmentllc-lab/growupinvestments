@@ -3,6 +3,18 @@ import offerings from "./investor-offerings.json";
 export type InvestorOffering = (typeof offerings)[number];
 export const IGNACIO_USER_ID = "4832f152-5dba-4838-a2f6-d97b870c9588";
 
+export function investorUpcomingProjects(userId: string | undefined) {
+  if (userId !== IGNACIO_USER_ID) return [];
+  return offerings.filter((o) => o.title === "329 NE 13th St").map((o) => ({
+    id: o.id,
+    address: o.title,
+    location: o.location,
+    image: o.image_url,
+    model: o.model,
+    status: "Por empezar",
+  }));
+}
+
 export const opportunityGroups = [
   { title: "Casas terminadas", addresses: ["448 Rajah St", "2130 NE 26th St", "2812 NW 27th Ave", "14 Trout Way"] },
   { title: "Casas terminadas con contrato de alquiler", addresses: ["472 Rajah St", "2725 Embers Pkwy W", "477 Rayford St", "11224 & 11226 Kimberly Ave"] },

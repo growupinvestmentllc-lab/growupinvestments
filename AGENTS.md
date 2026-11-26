@@ -1,4 +1,5 @@
 Group Hunter's live offerings through a browser-safe classification helper; this separates categories without modifying source records or financial values.
+Expose account-specific upcoming-project cards through the browser-safe investor catalog helper with identity-only fields; this presents planned houses without inventing ownership or financial records.
 Keep demo investor records physically independent, sanitize stored private text and files, and format money through the account-scoped privacy hook; this prevents demo access from exposing original investor data.
 Scope opportunities by nullable investor_id and exclude globally unassigned portfolio rows only for the demo LLC; this isolates its catalog while preserving existing investor access.
 Serve all Hunter accounts through the shared Hunter routes and live offerings catalog, keeping sales scoped to each Hunter's user ID; this avoids duplicated catalogs and exposes no other Hunter's sales.
