@@ -11,6 +11,8 @@ export function investorUpcomingProjects(userId: string | undefined) {
     location: o.location,
     image: o.image_url,
     model: o.model,
+    sqft_living: o.sqft_living,
+    sqft_total: o.sqft_total,
     status: "Por empezar",
   }));
 }

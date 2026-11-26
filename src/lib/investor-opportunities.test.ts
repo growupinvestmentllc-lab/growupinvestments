@@ -9,7 +9,9 @@ test("329 se agrega como casa por empezar solo para Ignacio, sin valores financi
   ok(row);
   strictEqual(row.address, "329 NE 13th St");
   strictEqual(row.status, "Por empezar");
-  deepStrictEqual(Object.keys(row).sort(), ["address", "id", "image", "location", "model", "status"]);
+  deepStrictEqual(Object.keys(row).sort(), ["address", "id", "image", "location", "model", "sqft_living", "sqft_total", "status"]);
+  strictEqual(row.sqft_living, "1715");
+  strictEqual(row.sqft_total, "2317");
 });
 test("La casa por empezar no se agrega a otros inversores", () => {
   deepStrictEqual(investorUpcomingProjects("otro-inversor"), []);
