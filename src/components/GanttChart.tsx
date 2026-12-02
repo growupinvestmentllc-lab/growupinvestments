@@ -263,7 +263,7 @@ function PlannedVsActualGantt({ data, subtitle, mode = "both" }: { data: Planned
       </div>
 
       {/* Months header */}
-      <div className="grid mb-3" style={{ gridTemplateColumns: "80px 1fr" }}>
+      <div className="grid gap-2 mb-3" style={{ gridTemplateColumns: "80px 1fr" }}>
         <div />
         <div
           className="grid text-[10px] font-bold text-muted-foreground/70 uppercase tracking-widest"
@@ -312,7 +312,6 @@ function PlannedVsActualGantt({ data, subtitle, mode = "both" }: { data: Planned
                       }}
                     />
                   </div>
-                  <span className="text-[9px] text-muted-foreground w-14 shrink-0">Proyectado</span>
                 </div>
               )}
               {/* Actual bar */}
