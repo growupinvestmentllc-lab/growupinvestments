@@ -1,7 +1,7 @@
 # Roadmap
 
 - [x] Marcar HC3 terminada y HC4 actual en 621 de TIFEMO; 68% y cocinas/vanities verificados con su sesión, HC3 con todas sus tareas completas y 21 pruebas aprobadas, sin tocar montos.
-- [ ] Agregar las cuatro fotos nuevas de 621 (pendiente de que el usuario las vuelva a adjuntar).
+- [x] Agregar las cuatro fotos nuevas de 621 del 02/12/2026 a Fotos de obra; verificadas con TIFEMO las cuatro imágenes y ampliación, conservando las siete anteriores y la portada.
 
 - [x] Agregar 329 en Mis Proyectos de Ignacio como casa por empezar, sin mostrar importes ni cambiar datos existentes; tarjeta y consulta verificadas con su cuenta, ocho pruebas aprobadas.
 
