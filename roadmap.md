@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Marcar HC3 terminada y HC4 actual en 621 de TIFEMO; 68% y cocinas/vanities verificados con su sesión, HC3 con todas sus tareas completas y 21 pruebas aprobadas, sin tocar montos.
+- [ ] Agregar las cuatro fotos nuevas de 621 (pendiente de que el usuario las vuelva a adjuntar).
+
 - [x] Agregar 329 en Mis Proyectos de Ignacio como casa por empezar, sin mostrar importes ni cambiar datos existentes; tarjeta y consulta verificadas con su cuenta, ocho pruebas aprobadas.
 
 - [x] Agregar segundo proyecto independiente en construcción a Ejemplo inversor, basado en 710 Jaguar: 34% y etapa Instalación ventanas y puertas, participación 100%, tres fotos reales de trusses con archivos independientes sin metadatos y Structural Plan ilustrativo anonimizado. Verificados dos proyectos, ficha, fotos, ampliación, PDF firmado, privacidad y Mi Portafolio; proyecto existente y original intactos.

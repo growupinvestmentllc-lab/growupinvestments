@@ -11,6 +11,14 @@ for (const [group, weight] of [["Soft Construction", 17], ["Hard Construction 1"
   test(`${group} completada suma exactamente ${weight}%`, () => strictEqual(constructionProgress(stages([group])), weight));
 }
 test("las seis etapas completas suman 100%", () => strictEqual(constructionProgress(stages(ALL_STAGES.map((s) => s.group))), 100));
+test("621 con HC3 terminada y HC4 en curso muestra 68%", () => {
+  const rows = stages(["Soft Construction", "Hard Construction 1", "Hard Construction 2", "Hard Construction 3"]);
+  const current = rows.find((stage) => stage.stage_group === "Hard Construction 4");
+  if (!current) throw new Error("Falta HC4");
+  current.active = true;
+  strictEqual(constructionProgress(rows), 68);
+  strictEqual(constructionStageLabel(rows), "Instalación cocinas y vanities");
+});
 test("la etapa en curso y las tareas parciales no suman", () => {
   const rows = stages(["Soft Construction"]);
   rows[1].completed = true;
