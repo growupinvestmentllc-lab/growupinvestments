@@ -319,7 +319,7 @@ function ConstructionTab() {
 
       const enriched = list.map((p) => {
         const ps = stages.filter((s) => s.project_id === p.id);
-        const progress = constructionProgress(ps);
+        const progress = constructionProgress(ps, p.id);
         const stage = constructionStageLabel(ps);
 
         let deposited = 0;

@@ -75,7 +75,7 @@ function AportePage() {
   }
 
   const totalDep = c.deposits.reduce((s, d) => s + Number(d.amount), 0);
-  const progress = constructionProgress(stages);
+  const progress = constructionProgress(stages, c.project_id);
   const ownPct = c.ownership_pct != null ? Number(c.ownership_pct).toLocaleString("es-AR", { maximumFractionDigits: 2 }) : null;
 
 

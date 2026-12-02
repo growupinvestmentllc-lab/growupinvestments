@@ -31,7 +31,7 @@ export function orderProjectsWithStages<T extends { id: string; address: string;
     byProject.set(stage.project_id, rows);
   });
   return [...rows].sort((a, b) => compareProjectOrder(
-    { status: a.status, progress: constructionProgress(byProject.get(a.id) ?? []) },
-    { status: b.status, progress: constructionProgress(byProject.get(b.id) ?? []) },
+    { status: a.status, progress: constructionProgress(byProject.get(a.id) ?? [], a.id) },
+    { status: b.status, progress: constructionProgress(byProject.get(b.id) ?? [], b.id) },
   ));
 }

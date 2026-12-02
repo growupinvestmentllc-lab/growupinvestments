@@ -142,7 +142,7 @@ function ProjectDetail() {
     })();
   }, [projectId]);
 
-  const progress = useMemo(() => constructionProgress(stages), [stages]);
+  const progress = useMemo(() => constructionProgress(stages, projectId), [stages, projectId]);
   const hideConstructionProgress = isLotForSale(project ?? {});
   const is2446 = project?.id === "f6705699-6576-4ecf-99eb-8d54b41d382e";
   const is448Rajah = project?.id === "f17fd366-0e24-46ed-b5eb-84f669cbb219";

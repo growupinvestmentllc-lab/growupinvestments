@@ -110,7 +110,7 @@ function Dashboard() {
         const { data: stages } = c.project_id
           ? await supabase.from("project_stages").select("completed,stage_group,stage_name,lot_clearing_completed").eq("project_id", c.project_id)
           : { data: [] };
-        return { ...c, progress: stages?.length ? constructionProgress(stages) : undefined };
+        return { ...c, progress: stages?.length ? constructionProgress(stages, c.project_id) : undefined };
       }));
       setContributions(enrichedContributions);
       if (list.length === 0 && myContributions.length === 0) {
@@ -162,7 +162,7 @@ function Dashboard() {
           return {
             ...proj,
             status: displayStatus,
-            progress: constructionProgress(stages ?? []),
+            progress: constructionProgress(stages ?? [], proj.id),
             activeStage,
             myPct,
           };

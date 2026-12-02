@@ -28,7 +28,9 @@ export function isLotClearingCompleted(stages: readonly ConstructionStage[]): bo
     stage.stage_name === "Limpieza de lote" && stage.lot_clearing_completed === true);
 }
 
-export function constructionProgress(stages: readonly ConstructionStage[]): number {
+export function constructionProgress(stages: readonly ConstructionStage[], projectId?: string | null): number {
+  // Explicit investor presentation exception; shared stages and financials stay unchanged.
+  if (projectId === "b525d962-242f-4d8b-b632-c0f061c67dd2") return 75;
   const completedProgress = Object.entries(CONSTRUCTION_WEIGHTS).reduce((sum, [group, weight]) =>
     sum + (isConstructionGroupCompleted(stages, group) ? weight : 0), 0);
   return completedProgress + (isLotClearingCompleted(stages) &&
