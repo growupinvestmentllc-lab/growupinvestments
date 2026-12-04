@@ -2,7 +2,11 @@ import { compareProjectOrder } from "./project-order";
 
 type CategorizedOffering = { kind: string; title: string; progress_pct?: number | null };
 
-const FERREYRA_USER_ID = "243bed34-113d-4e9e-a53c-6a3dacee5211";
+// Hunters que ven 448 Rajah como vendida: Ferreyra y Arena (misma información que Ferreyra).
+const SOLD_RAJAH_USER_IDS = new Set([
+  "243bed34-113d-4e9e-a53c-6a3dacee5211",
+  "011a06c6-f950-4648-9e3d-1c73a57c58ff",
+]);
 
 export function visibleHunterOfferings<T extends CategorizedOffering>(items: T[], userId: string | undefined) {
   if (userId !== "7a5fb21e-e8ce-46df-8847-8bf3940d9ab2") return items;
@@ -10,7 +14,7 @@ export function visibleHunterOfferings<T extends CategorizedOffering>(items: T[]
 }
 
 export function isSoldHunterOffering(o: CategorizedOffering, userId: string | undefined) {
-  return userId === FERREYRA_USER_ID && o.title === "448 Rajah St";
+  return userId !== undefined && SOLD_RAJAH_USER_IDS.has(userId) && o.title === "448 Rajah St";
 }
 
 export function groupHunterOfferings<T extends CategorizedOffering>(items: T[], userId?: string) {

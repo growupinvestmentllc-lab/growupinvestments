@@ -45,3 +45,16 @@ test("Hunter ordena primero la vendida y después las casas de mayor a menor ava
   deepStrictEqual(groups.completed.map((o) => o.title), ["448 Rajah St", "Casa avanzada", "Casa inicial"]);
   deepStrictEqual(groups.permitted.map((o) => o.title), ["329 NE 13th St", "35 SW 19th Ct"]);
 });
+test("Arena ve la misma información que Ferreyra: mismas propuestas, grupos y 448 Rajah vendida", () => {
+  const ferreyra = "243bed34-113d-4e9e-a53c-6a3dacee5211";
+  const arena = "011a06c6-f950-4648-9e3d-1c73a57c58ff";
+  const rows = [
+    { title: "Casa inicial", kind: "construccion", progress_pct: 20 },
+    { title: "448 Rajah St", kind: "construccion", progress_pct: 0 },
+    { title: "477 Rayford St", kind: "rbi" },
+    ...lots,
+  ];
+  deepStrictEqual(visibleHunterOfferings(rows, arena), visibleHunterOfferings(rows, ferreyra));
+  deepStrictEqual(groupHunterOfferings(rows, arena), groupHunterOfferings(rows, ferreyra));
+  deepStrictEqual(isSoldHunterOffering(rows[1], arena), true);
+});
